@@ -1,0 +1,26 @@
+We are going to design a low level design of an parking lot 
+Core features/ Requirements
+Users are car owners or drivers who park their cark in available slot
+Parking lot should support different types of vehicles, such as cars, motor cycles and trucks
+The system should assign a spot upon entry and release upon exit
+The system should track the availability of parking spots and provide Realtime information to customers
+The system should handle multiple entry and exit points and support concurrent access. 
+park car
+assign ticket
+unpark car
+calculate fee
+
+
+Classes, Interfaces and Enumeration.
+-> ParkingLot class follows singleton pattern to ensure only one instance of parking lot exists. It maintains a list of levels and methods of adding floor, parking vehicles and unparking vehicles
+-> ParkingFloor. It is a class which consists of list of parking spots, methods like parking and unparking within this floor.
+-> ParkingSpot- It represents a spot, it tracks the availability and parked vehicle
+-> Vehicle class- It is an abstract base class for different types of vehicles. It is extended by car, motorcycle and truck
+-> Vehicle size- Enum defines different types of vehicles supported by the parking lot
+-> Multithreading is achieved by using of synchronized keyword on critical sections to ensure the thread safety
+-> The main class demonstrates the usage of the parking lot system
+
+Design patterns used
+-> single ton for parking lot instance
+-> strategy for different types of fee caluculation
+-> factory, to create different types of vehicle objects
