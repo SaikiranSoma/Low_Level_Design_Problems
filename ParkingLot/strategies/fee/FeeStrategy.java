@@ -1,0 +1,7 @@
+package strategies.fee;
+
+import entities.ParkingTicket;
+
+public interface FeeStrategy {
+    double calculateFee(ParkingTicket parkingTicket);
+}

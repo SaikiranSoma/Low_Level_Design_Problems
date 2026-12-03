@@ -22,5 +22,6 @@ Classes, Interfaces and Enumeration.
 
 Design patterns used
 -> single ton for parking lot instance
--> strategy for different types of fee caluculation
+-> strategy for different types of fee calculation
 -> factory, to create different types of vehicle objects
+
