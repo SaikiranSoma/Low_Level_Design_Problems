@@ -36,18 +36,18 @@ public class ParkingLot {
 
     // adding floors
 
-    private void addFloor(ParkingFloor floor){
+    public void addFloor(ParkingFloor floor){
         floors.add(floor);
     }
-    private void setFeeStrategy(FeeStrategy feeStrategy){
+    public void setFeeStrategy(FeeStrategy feeStrategy){
         this.feeStrategy=feeStrategy;
     }
 
-    private void setParkingStrategy(ParkingStrategy parkingStrategy){
+    public void setParkingStrategy(ParkingStrategy parkingStrategy){
         this.parkingStrategy=parkingStrategy;
     }
 
-    private Optional<ParkingTicket> parkVehicle(Vehicle vehicle){
+    public Optional<ParkingTicket> parkVehicle(Vehicle vehicle){
         // add vehicle to spot
         // add vehicle in parking floor
         // set time for ticket
@@ -69,7 +69,7 @@ public class ParkingLot {
         return Optional.empty();
     }
 
-    private Optional<Double> unparkVehicle(String licenseNumber){
+    public Optional<Double> unparkVehicle(String licenseNumber){
         ParkingTicket ticket=activeTickets.remove(licenseNumber);
         if(ticket==null){
             System.out.println("Ticket not found");
@@ -77,7 +77,8 @@ public class ParkingLot {
         }
         ticket.setExitTimestamp();
         ticket.getSpot().unparkVehicle();
-
+        Double fee=feeStrategy.calculateFee(ticket);
+        return Optional.of(fee);
     }
 
 

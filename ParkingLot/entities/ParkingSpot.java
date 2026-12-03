@@ -15,7 +15,7 @@ public class ParkingSpot {
     private final VehicleSize spotSize;
 
 
-    public ParkingSpot(String spotId, boolean isAvailable, Vehicle parkedvehicle, VehicleSize spotSize) {
+    public ParkingSpot(String spotId, VehicleSize spotSize) {
         this.spotId = spotId;
         this.isAvailable = false;
         this.parkedvehicle = null;
