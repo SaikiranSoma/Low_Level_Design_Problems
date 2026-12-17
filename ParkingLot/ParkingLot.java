@@ -2,10 +2,14 @@ import entities.ParkingFloor;
 
 import java.util.*;
 import java.util.ArrayList;
+import java.util.concurrent.ConcurrentHashMap;
+
 import entities.ParkingFloor;
 import entities.ParkingSpot;
 import entities.ParkingTicket;
 import strategies.fee.FeeStrategy;
+import strategies.fee.FlatRateFee;
+import strategies.parking.BestFitStrategy;
 import strategies.parking.ParkingStrategy;
 import vehicle.Vehicle;
 
@@ -23,11 +27,17 @@ public class ParkingLot {
 
     private static  ParkingLot instance;
     private final List<ParkingFloor> floors=new ArrayList<>();
-    private final Map<String, ParkingTicket> activeTickets=new HashMap<>();
+    private final Map<String, ParkingTicket> activeTickets;
     private FeeStrategy feeStrategy;
     private ParkingStrategy parkingStrategy;
 
-    private static synchronized ParkingLot getInstance(){
+    private ParkingLot(){
+        this.feeStrategy=new FlatRateFee();
+        this.parkingStrategy=new BestFitStrategy();
+        this.activeTickets=new ConcurrentHashMap<>();
+    }
+
+    public static synchronized ParkingLot getInstance(){
         if(instance==null){
             instance=new ParkingLot();
         }

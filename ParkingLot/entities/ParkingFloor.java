@@ -31,7 +31,7 @@ public class ParkingFloor{
 
     public synchronized Optional<ParkingSpot> findAvailable(Vehicle vehicle){
         return spots.values().stream()
-                .filter(spot ->!spot.isAvailable()&&spot.canFitVehicle(vehicle))
+                .filter(spot ->spot.isAvailable()&&spot.canFitVehicle(vehicle))
                 .sorted(Comparator.comparing(ParkingSpot::getSpotSize))
                 .findFirst();
     }
@@ -40,7 +40,7 @@ public class ParkingFloor{
     public void displayAvailability(){
         System.out.printf(" -- Floor %d Availability--\n " ,floorNumber);
         Map<VehicleSize, Long> availableCounts=spots.values().stream()
-                .filter(spot-> !spot.isAvailable())
+                .filter(spot-> spot.isAvailable())
                 .collect(Collectors.groupingBy(ParkingSpot::getSpotSize, Collectors.counting()));
 
         for(VehicleSize size:VehicleSize.values()){
