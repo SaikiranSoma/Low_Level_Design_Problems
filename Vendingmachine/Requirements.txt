@@ -13,16 +13,16 @@ Non functional requirements
 
 
 Core Entities
-->VendingMachine- Main class for inventory, vending machine transitions, item selection and payment
+->Machine.VendingMachine- Main class for inventory, vending machine transitions, item selection and payment
 -> Product- Represents a item with item code, name and price
 -> Inventory - Collections of products with no of items
 -> Coin-
 -> VendingMachineState(Interface): Defines the methods the vending machine handles
 -> Idlestate, ItemSelectingstate, HasMoney state, Dispensing state
--> single ton pattern- VendingMachine is implemented as Sinleton
+-> single ton pattern- Machine.VendingMachine is implemented as Sinleton
 
 Class Design
-1.VendingMachine
+1.Machine.VendingMachine
 Fields: Inventory inventory, double balance, VendingMachineState- Idlestate, Readystate, HasMoneyState, Dispensingstate,
         Product selected,
 Methods: addItem(Product product, string name, ), selectproduct(product prduct,quantity), insertcoin(double coin),

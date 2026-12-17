@@ -1,0 +1,48 @@
+Functional Requirements:
+-Users can select an item
+-Users can insert amount
+-Can add items into inventory
+-dispense items
+-Give us change/Refund
+
+
+Non functional requirements
+-It cannot be able to dispense item before selecting item
+-It cannot be able to dispense unless inserting amount
+-after despensing it should go to idle state
+
+
+Core Entities
+->Machine.VendingMachine- Main class for inventory, vending machine transitions, item selection and payment
+-> Product- Represents a item with item code, name and price
+-> Inventory - Collections of products with no of items
+-> Coin-
+-> VendingMachineState(Interface): Defines the methods the vending machine handles
+-> Idlestate, ItemSelectingstate, HasMoney state, Dispensing state
+-> single ton pattern- Machine.VendingMachine is implemented as Sinleton
+
+Class Design
+1.Machine.VendingMachine
+Fields: Inventory inventory, double balance, VendingMachineState- Idlestate, Readystate, HasMoneyState, Dispensingstate,
+        Product selected,
+Methods: addItem(Product product, string name, ), selectproduct(product prduct,quantity), insertcoin(double coin),
+insertnote(double note), dispenseproduct(), return change, setstate(VendingMachineState), getInstance etc
+
+2.Product
+Fields: String name, String code, double price
+
+3.Inventory
+Fields: Map<Product,Integer>, productQuantites;
+Methods: addProducts(Product product, Integer Quantity), getQuantity(Product product), reduceQuantity(Product product),
+isAvailable(Product)
+
+4. Coin/Note
+Fields: double value
+Methods: getValue()
+
+5.VendingMachineState(Interface)
+Methods: selectItem(Product), insertCoint(Coin), DispenseProduct(), return change()
+
+6.IdleState, ReadyState, DispenseState, ReturnChangeState
+Implements: VendingMachineState
+
